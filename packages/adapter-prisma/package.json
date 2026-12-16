@@ -1,6 +1,6 @@
 {
   "name": "@yourscope/auth-adapter-prisma",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Prisma database adapter",
   "license": "MIT",
   "type": "module",
