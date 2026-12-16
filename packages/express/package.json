@@ -1,6 +1,6 @@
 {
   "name": "@yourscope/auth-express",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Express handler and middleware",
   "license": "MIT",
   "type": "module",

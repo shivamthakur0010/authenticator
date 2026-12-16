@@ -1,6 +1,6 @@
 {
   "name": "@yourscope/auth-adapter-memory",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "In-memory database adapter for tests and local development",
   "license": "MIT",
   "type": "module",

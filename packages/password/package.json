@@ -1,6 +1,6 @@
 {
   "name": "@yourscope/auth-password",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Email/username and password plugin with verification, reset and lockout",
   "license": "MIT",
   "type": "module",
