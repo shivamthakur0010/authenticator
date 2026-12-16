@@ -1,0 +1,63 @@
+{
+  "name": "@yourscope/auth-password",
+  "version": "0.0.0",
+  "description": "Email/username and password plugin with verification, reset and lockout",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "auth",
+    "authentication",
+    "typescript",
+    "password",
+    "argon2",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivamthakur0010/authenticator.git",
+    "directory": "packages/password"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "bcryptjs": "^3.0.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@yourscope/auth-core": "workspace:>=0.0.0 <1"
+  },
+  "devDependencies": {
+    "@yourscope/auth-adapter-memory": "workspace:*",
+    "@yourscope/auth-core": "workspace:*"
+  }
+}

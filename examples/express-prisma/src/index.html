@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auth demo</title>
+    <style>
+      body {
+        font: 16px/1.5 system-ui;
+        max-width: 26rem;
+        margin: 3rem auto;
+        padding: 0 1rem;
+      }
+      form {
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 0.5rem;
+      }
+      pre {
+        background: #f3f3f3;
+        color: #111;
+        padding: 1rem;
+        overflow: auto;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Auth demo</h1>
+    <p>Emails are printed in the server's terminal.</p>
+    <pre id="output" role="status">Loading…</pre>
+
+    <div id="signed-out" hidden>
+      <form data-path="/sign-up/email">
+        <h2>Sign up</h2>
+        <input name="email" type="email" placeholder="Email" aria-label="Email" required />
+        <input name="username" placeholder="Username (optional)" aria-label="Username" />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+          autocomplete="new-password"
+          required
+        />
+        <button>Sign up</button>
+      </form>
+      <form data-path="/sign-in/email">
+        <h2>Sign in</h2>
+        <input
+          name="login"
+          placeholder="Email or username"
+          aria-label="Email or username"
+          required
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+          autocomplete="current-password"
+          required
+        />
+        <button>Sign in</button>
+      </form>
+      <form data-path="/forgot-password">
+        <h2>Forgot password</h2>
+        <input name="email" type="email" placeholder="Email" aria-label="Email" required />
+        <button>Send reset link</button>
+      </form>
+    </div>
+
+    <div id="signed-in" hidden>
+      <form data-path="/change-password">
+        <h2>Change password</h2>
+        <input
+          name="currentPassword"
+          type="password"
+          placeholder="Current password"
+          aria-label="Current password"
+          autocomplete="current-password"
+          required
+        />
+        <input
+          name="newPassword"
+          type="password"
+          placeholder="New password"
+          aria-label="New password"
+          autocomplete="new-password"
+          required
+        />
+        <button>Change password</button>
+      </form>
+      <form data-path="/sign-out"><button>Sign out</button></form>
+    </div>
+
+    <form id="verify" data-path="/verify-email" hidden>
+      <h2>Verify your email address</h2>
+      <button>Verify</button>
+    </form>
+    <form id="reset" data-path="/reset-password" hidden>
+      <h2>Reset password</h2>
+      <input
+        name="newPassword"
+        type="password"
+        placeholder="New password"
+        aria-label="New password"
+        autocomplete="new-password"
+        required
+      />
+      <button>Reset password</button>
+    </form>
+
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const show = (data) => ($("output").textContent = JSON.stringify(data, null, 2));
+      const token = new URLSearchParams(location.search).get("token");
+
+      async function refresh() {
+        const { user } = await (await fetch("/api/auth/session")).json();
+        $("signed-in").hidden = !user;
+        $("signed-out").hidden = !!user;
+        return user;
+      }
+
+      for (const form of document.forms) {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const entries = [...new FormData(form)].filter(([, value]) => value !== "");
+          const { login, ...body } = Object.fromEntries(entries);
+          if (login) body[login.includes("@") ? "email" : "username"] = login;
+          if (form.id) body.token = token;
+          const response = await fetch(`/api/auth${form.dataset.path}`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          show(await response.json());
+          if (!response.ok) return;
+          form.reset();
+          if (form.id) {
+            form.hidden = true;
+            history.replaceState(null, "", "/");
+          }
+          await refresh();
+        });
+      }
+
+      if (token && location.pathname === "/verify-email") $("verify").hidden = false;
+      if (token && location.pathname === "/reset-password") $("reset").hidden = false;
+      show((await refresh()) ?? "Not signed in");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String    @id
+  email         String?   @unique
+  emailVerified DateTime?
+  name          String?
+  image         String?
+  // For the password plugin's `username` option.
+  username      String?   @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  verificationTokens VerificationToken[]
+}
+
+model Account {
+  id         String   @id
+  userId     String
+  providerId String
+  accountId  String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // For the password plugin.
+  passwordHash   String?
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Session {
+  id                String    @id
+  userId            String
+  kind              String
+  tokenHash         String    @unique
+  previousTokenHash String?
+  rotatedAt         DateTime?
+  // A JSON array, stored as text so that it works on every database.
+  amr               String
+  expiresAt         DateTime
+  createdAt         DateTime  @default(now())
+  ipAddress         String?
+  userAgent         String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model VerificationToken {
+  id         String   @id
+  purpose    String
+  identifier String
+  userId     String?
+  tokenHash  String   @unique
+  attempts   Int      @default(0)
+  expiresAt  DateTime
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([purpose, identifier])
+  @@index([userId])
+  @@index([expiresAt])
+}
