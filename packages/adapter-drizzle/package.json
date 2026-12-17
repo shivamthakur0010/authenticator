@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-drizzle",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Drizzle ORM database adapter for Postgres, MySQL and SQLite",
   "license": "MIT",
   "type": "module",
@@ -56,13 +56,13 @@
     "drizzle-orm": ">=0.44 <1"
   },
   "devDependencies": {
-    "@authkit-js/core": "workspace:*",
     "@authkit-js/adapter-test": "workspace:*",
-    "drizzle-orm": "^0.45.4",
-    "drizzle-kit": "^0.31.11",
+    "@authkit-js/core": "workspace:*",
     "@electric-sql/pglite": "^0.6.3",
     "@libsql/client": "^0.17.0",
+    "@types/better-sqlite3": "^7.6.13",
     "better-sqlite3": "^13.2.0",
-    "@types/better-sqlite3": "^7.6.13"
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4"
   }
 }

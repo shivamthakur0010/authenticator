@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-kysely",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Kysely database adapter for Postgres, MySQL and SQLite",
   "license": "MIT",
   "type": "module",
@@ -56,14 +56,14 @@
     "kysely": "^0.28.0 || ^0.29.0"
   },
   "devDependencies": {
-    "@authkit-js/core": "workspace:*",
     "@authkit-js/adapter-test": "workspace:*",
-    "kysely": "^0.29.10",
+    "@authkit-js/core": "workspace:*",
     "@electric-sql/pglite": "^0.6.3",
-    "better-sqlite3": "^13.2.0",
+    "@electric-sql/pglite-socket": "^0.3.4",
     "@types/better-sqlite3": "^7.6.13",
-    "pg": "^8.23.1",
     "@types/pg": "^8.15.0",
-    "@electric-sql/pglite-socket": "^0.3.4"
+    "better-sqlite3": "^13.2.0",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1"
   }
 }

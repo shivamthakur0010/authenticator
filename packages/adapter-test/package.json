@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-test",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Test suites that check a database adapter works correctly",
   "license": "MIT",
   "type": "module",
