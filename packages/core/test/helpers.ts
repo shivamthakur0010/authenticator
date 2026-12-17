@@ -1,5 +1,4 @@
-import { memoryAdapter } from "../../adapter-memory/src/index.js";
-import { createAuth, definePlugin, defineRoute } from "../src/index.js";
+import { createAuth, definePlugin, defineRoute, memoryAdapter } from "../src/index.js";
 import type { AnyAuthPlugin, AuthConfig, SessionConfig, TokenPair } from "../src/index.js";
 
 export const ORIGIN = "http://localhost:3000";

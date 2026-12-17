@@ -1,3 +1,4 @@
+import type { AuthSchema } from "../schema.js";
 import type {
   Account,
   Fields,
@@ -72,4 +73,6 @@ export interface DatabaseAdapter {
   transaction<T>(fn: (tx: DatabaseAdapter) => Promise<T>): Promise<T>;
   /** Access to a table declared by a plugin. */
   collection<T extends Fields>(model: string): Collection<T>;
+  /** Called by `createAuth` with every table and column, including those of plugins. */
+  useSchema?(schema: AuthSchema): void;
 }

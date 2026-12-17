@@ -60,7 +60,11 @@ export interface AuthConfig<P extends readonly AnyAuthPlugin[] = readonly AnyAut
   baseURL: string;
   /** Default: "/api/auth". */
   basePath?: string;
-  adapter: DatabaseAdapter;
+  /**
+   * Where data is stored. Without one, data is kept in memory and lost on restart: allowed
+   * during development, and an error when `NODE_ENV` is "production".
+   */
+  adapter?: DatabaseAdapter;
   /** Default: `{ strategy: "session" }`. */
   session?: SessionConfig;
   plugins?: P;

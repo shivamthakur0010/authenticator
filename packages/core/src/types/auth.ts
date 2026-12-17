@@ -1,3 +1,4 @@
+import type { AuthSchema } from "../schema.js";
 import type { PublicSession } from "./models.js";
 import type { AnyAuthPlugin, PluginApis } from "./plugin.js";
 import type { AccessTokenClaims, AuthSession } from "./session.js";
@@ -31,4 +32,6 @@ export interface Auth<P extends readonly AnyAuthPlugin[] = readonly []> {
   /** Serves every route under `basePath`. */
   handler(request: Request, options?: HandlerOptions): Promise<Response>;
   api: CoreApi & PluginApis<P>;
+  /** Every table and column needed, including those of plugins. Used by the schema generator. */
+  schema: AuthSchema;
 }

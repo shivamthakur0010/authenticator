@@ -55,7 +55,6 @@
   "devDependencies": {
     "@authkit-js/core": "workspace:*",
     "@authkit-js/password": "workspace:*",
-    "@authkit-js/adapter-memory": "workspace:*",
     "express": "^5.3.0",
     "express4": "npm:express@^4.21.0",
     "@types/express": "^5.0.6"

@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { memoryAdapter } from "../../adapter-memory/src/index.js";
-import { createAuth, definePlugin, defineRoute, json, memoryRateLimitStore } from "../src/index.js";
+import {
+  createAuth,
+  definePlugin,
+  defineRoute,
+  json,
+  memoryAdapter,
+  memoryRateLimitStore,
+} from "../src/index.js";
 import { constantTimeEqual } from "../src/security/crypto.js";
 import { code, ORIGIN, SECRET, setup } from "./helpers.js";
 

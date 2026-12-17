@@ -1,8 +1,9 @@
+import { adapterContract, adapterIntegration } from "@authkit-js/adapter-test";
 import { expect, it } from "vitest";
 import { memoryAdapter } from "../src/index.js";
-import { adapterContract } from "./contract.js";
 
 adapterContract(() => memoryAdapter());
+adapterIntegration(() => memoryAdapter());
 
 it("gives plugins their own tables", async () => {
   const keys = memoryAdapter().collection<{ id: string; label: string }>("apiKey");

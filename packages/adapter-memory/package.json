@@ -52,6 +52,7 @@
     "@authkit-js/core": "workspace:>=0.0.0 <1"
   },
   "devDependencies": {
-    "@authkit-js/core": "workspace:*"
+    "@authkit-js/core": "workspace:*",
+    "@authkit-js/adapter-test": "workspace:*"
   }
 }

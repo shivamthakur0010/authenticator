@@ -1,13 +1,27 @@
-import { randomUUID } from "node:crypto";
 import { expect, it } from "vitest";
 import type { DatabaseAdapter, NewSession, NewUser } from "@authkit-js/core";
 
 const later = () => new Date(Date.now() + 60_000);
 
-/** Behaviour that every database adapter must have. */
-export function adapterContract(create: () => DatabaseAdapter) {
-  const newUser = (email: string | null = `${randomUUID()}@example.com`): NewUser => ({
-    id: randomUUID(),
+/** Options for `adapterContract`. */
+export interface ContractOptions {
+  /** Leave out the rollback test, for databases without transactions. */
+  skipTransactions?: boolean;
+}
+
+/**
+ * Behaviour that every database adapter must have. Call it inside a Vitest test file.
+ *
+ * The tables must exist and include the password plugin's columns, with usernames on.
+ *
+ * @example
+ * ```ts
+ * adapterContract(() => myAdapter(db));
+ * ```
+ */
+export function adapterContract(create: () => DatabaseAdapter, options: ContractOptions = {}) {
+  const newUser = (email: string | null = `${crypto.randomUUID()}@example.com`): NewUser => ({
+    id: crypto.randomUUID(),
     email,
     emailVerified: null,
     name: null,
@@ -16,7 +30,7 @@ export function adapterContract(create: () => DatabaseAdapter) {
     updatedAt: new Date(),
   });
   const newAccount = (userId: string, accountId = userId) => ({
-    id: randomUUID(),
+    id: crypto.randomUUID(),
     userId,
     providerId: "password",
     accountId,
@@ -24,10 +38,10 @@ export function adapterContract(create: () => DatabaseAdapter) {
     updatedAt: new Date(),
   });
   const newSession = (userId: string): NewSession => ({
-    id: randomUUID(),
+    id: crypto.randomUUID(),
     userId,
     kind: "refresh",
-    tokenHash: randomUUID(),
+    tokenHash: crypto.randomUUID(),
     previousTokenHash: null,
     rotatedAt: null,
     amr: ["pwd", "otp"],
@@ -45,7 +59,12 @@ export function adapterContract(create: () => DatabaseAdapter) {
     expect(await db.getUserByField("username", user.username as string)).toMatchObject({
       id: user.id,
     });
-    expect(await db.updateUser(user.id, { name: "Ann" })).toMatchObject({ name: "Ann" });
+    const updated = await db.updateUser(user.id, { name: "Ann", emailVerified: new Date(5000) });
+    expect(updated).toMatchObject({ name: "Ann", emailVerified: new Date(5000) });
+    expect(updated.updatedAt).toBeInstanceOf(Date);
+    await expect(db.updateUser("missing", { name: "x" })).rejects.toMatchObject({
+      code: "NOT_FOUND",
+    });
     expect(await db.getUserById("missing")).toBeNull();
   });
 
@@ -90,7 +109,7 @@ export function adapterContract(create: () => DatabaseAdapter) {
     const session = await db.createSession(newSession(user.id));
     const rotate = () =>
       db.rotateSession(session.id, session.tokenHash, {
-        tokenHash: randomUUID(),
+        tokenHash: crypto.randomUUID(),
         previousTokenHash: session.tokenHash,
         rotatedAt: new Date(),
         expiresAt: later(),
@@ -102,11 +121,11 @@ export function adapterContract(create: () => DatabaseAdapter) {
   it("uses a verification token only once", async () => {
     const db = create();
     const token = {
-      id: randomUUID(),
+      id: crypto.randomUUID(),
       purpose: "verify",
-      identifier: randomUUID(),
+      identifier: crypto.randomUUID(),
       userId: null,
-      tokenHash: randomUUID(),
+      tokenHash: crypto.randomUUID(),
       attempts: 0,
       expiresAt: later(),
     };
@@ -132,7 +151,7 @@ export function adapterContract(create: () => DatabaseAdapter) {
     expect(values.sort()).toEqual([1, 2, 3, 4]);
   });
 
-  it("rolls a failed transaction back", async () => {
+  it.skipIf(options.skipTransactions)("rolls a failed transaction back", async () => {
     const db = create();
     const user = newUser();
     await expect(

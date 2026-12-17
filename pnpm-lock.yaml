@@ -44,12 +44,6 @@ importers:
 
   examples/express-prisma:
     dependencies:
-      '@prisma/adapter-better-sqlite3':
-        specifier: ^7.10.1
-        version: 7.10.1
-      '@prisma/client':
-        specifier: ^7.10.1
-        version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
       '@authkit-js/adapter-prisma':
         specifier: workspace:*
         version: link:../../packages/adapter-prisma
@@ -62,6 +56,12 @@ importers:
       '@authkit-js/password':
         specifier: workspace:*
         version: link:../../packages/password
+      '@prisma/adapter-better-sqlite3':
+        specifier: ^7.10.1
+        version: 7.10.1
+      '@prisma/client':
+        specifier: ^7.10.1
+        version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
       express:
         specifier: ^5.3.0
         version: 5.3.0
@@ -78,27 +78,46 @@ importers:
 
   packages/adapter-memory:
     devDependencies:
+      '@authkit-js/adapter-test':
+        specifier: workspace:*
+        version: link:../adapter-test
       '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
 
   packages/adapter-prisma:
     devDependencies:
-      '@prisma/adapter-better-sqlite3':
-        specifier: ^7.10.1
-        version: 7.10.1
-      '@prisma/client':
-        specifier: ^7.10.1
-        version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
+      '@authkit-js/adapter-test':
+        specifier: workspace:*
+        version: link:../adapter-test
       '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
       '@authkit-js/password':
         specifier: workspace:*
         version: link:../password
+      '@prisma/adapter-better-sqlite3':
+        specifier: ^7.10.1
+        version: 7.10.1
+      '@prisma/client':
+        specifier: ^7.10.1
+        version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
       prisma:
         specifier: ^7.10.1
         version: 7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+
+  packages/adapter-test:
+    dependencies:
+      '@authkit-js/password':
+        specifier: workspace:^
+        version: link:../password
+    devDependencies:
+      '@authkit-js/core':
+        specifier: workspace:*
+        version: link:../core
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.8)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/core:
     dependencies:
@@ -111,18 +130,15 @@ importers:
 
   packages/express:
     devDependencies:
-      '@types/express':
-        specifier: ^5.0.6
-        version: 5.0.6
-      '@authkit-js/adapter-memory':
-        specifier: workspace:*
-        version: link:../adapter-memory
       '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
       '@authkit-js/password':
         specifier: workspace:*
         version: link:../password
+      '@types/express':
+        specifier: ^5.0.6
+        version: 5.0.6
       express:
         specifier: ^5.3.0
         version: 5.3.0
@@ -142,9 +158,6 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@authkit-js/adapter-memory':
-        specifier: workspace:*
-        version: link:../adapter-memory
       '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
