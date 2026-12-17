@@ -40,7 +40,7 @@ export const auth = createAuth({
 The default store counts per process. This one uses the `redis` package:
 
 ```ts
-import type { RateLimitStore } from "@yourscope/auth-core";
+import type { RateLimitStore } from "@authkit-js/core";
 import { createClient } from "redis";
 
 const redis = await createClient({ url: process.env.REDIS_URL }).connect();

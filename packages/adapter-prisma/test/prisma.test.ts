@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { password } from "@yourscope/auth-password";
-import { createAuth } from "@yourscope/auth-core";
+import { password } from "@authkit-js/password";
+import { createAuth } from "@authkit-js/core";
 import { expect, it } from "vitest";
 import { adapterContract } from "../../adapter-memory/test/contract.js";
 import { prismaAdapter } from "../src/index.js";

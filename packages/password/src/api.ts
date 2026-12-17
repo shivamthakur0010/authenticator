@@ -1,4 +1,4 @@
-import { AuthError, isAuthError, normalizeEmail, randomToken } from "@yourscope/auth-core";
+import { AuthError, isAuthError, normalizeEmail, randomToken } from "@authkit-js/core";
 import type {
   Account,
   AuthContext,
@@ -7,7 +7,7 @@ import type {
   PublicUser,
   SignInResult,
   User,
-} from "@yourscope/auth-core";
+} from "@authkit-js/core";
 import { defaultEmails } from "./emails.js";
 import type { EmailContent } from "./emails.js";
 import { argon2Hasher } from "./hashers.js";

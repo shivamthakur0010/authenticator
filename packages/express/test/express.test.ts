@@ -1,9 +1,9 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { memoryAdapter } from "@yourscope/auth-adapter-memory";
-import { createAuth } from "@yourscope/auth-core";
-import type { AuthConfig } from "@yourscope/auth-core";
-import { argon2Hasher, password } from "@yourscope/auth-password";
+import { memoryAdapter } from "@authkit-js/adapter-memory";
+import { createAuth } from "@authkit-js/core";
+import type { AuthConfig } from "@authkit-js/core";
+import { argon2Hasher, password } from "@authkit-js/password";
 import express5 from "express";
 import express4 from "express4";
 import { afterEach, describe, expect, it } from "vitest";

@@ -1,5 +1,5 @@
-import { defineRoute, json } from "@yourscope/auth-core";
-import type { AuthContext, RouteDef } from "@yourscope/auth-core";
+import { defineRoute, json } from "@authkit-js/core";
+import type { AuthContext, RouteDef } from "@authkit-js/core";
 import { z } from "zod";
 import type { PasswordApi } from "./api.js";
 

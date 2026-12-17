@@ -1,4 +1,4 @@
-import type { PublicUser } from "@yourscope/auth-core";
+import type { PublicUser } from "@authkit-js/core";
 
 /** The content of an email. */
 export interface EmailContent {

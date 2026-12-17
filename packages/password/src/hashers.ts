@@ -1,4 +1,4 @@
-import { AuthError } from "@yourscope/auth-core";
+import { AuthError } from "@authkit-js/core";
 
 /** Hashes and checks passwords. */
 export interface PasswordHasher {

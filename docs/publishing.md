@@ -2,23 +2,11 @@
 
 ## Before the first release
 
-1. Create an npm account and an organization at [npmjs.com](https://www.npmjs.com). The organization's name is your scope.
-2. Replace the placeholder scope. Change `my-scope` in this command to yours, then run it from the repository root:
+The packages are published under the `@authkit-js` npm organization. Do this once:
 
-   ```sh
-   grep -rl --exclude-dir={node_modules,dist,.turbo,.git,generated} "@yourscope" . \
-     | xargs perl -pi -e 's/\@yourscope/\@my-scope/g'
-   ```
-
-3. Update the links between packages, then check everything:
-
-   ```sh
-   pnpm install
-   pnpm format
-   pnpm build && pnpm lint && pnpm typecheck && pnpm test
-   ```
-
-4. Commit the result.
+1. Create an account at [npmjs.com](https://www.npmjs.com) and turn on two-factor authentication.
+2. Create the organization: **Add organization**, name it `authkit-js`, and choose the free plan for public packages.
+3. Invite anyone else who will publish, as a member of the organization.
 
 ## Publish from your computer
 
@@ -83,8 +71,8 @@ In an empty folder:
 
 ```sh
 npm init -y
-npm install @yourscope/auth-core
-node --input-type=module -e 'import("@yourscope/auth-core").then((m) => console.log(typeof m.createAuth))'
+npm install @authkit-js/core
+node --input-type=module -e 'import("@authkit-js/core").then((m) => console.log(typeof m.createAuth))'
 ```
 
 It should print `function`.
@@ -94,7 +82,7 @@ It should print `function`.
 Publish a fixed patch version, and warn people about the broken one:
 
 ```sh
-npm deprecate @yourscope/auth-core@0.1.1 "Broken release. Use 0.1.2."
+npm deprecate @authkit-js/core@0.1.1 "Broken release. Use 0.1.2."
 ```
 
 A published version number can never be used again, even if you unpublish it.

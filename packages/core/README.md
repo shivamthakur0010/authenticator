@@ -1,16 +1,16 @@
-# @yourscope/auth-core
+# @authkit-js/core
 
-Sessions, JWTs, plugins and a request handler for any JavaScript runtime. Add a login method such as [`@yourscope/auth-password`](https://www.npmjs.com/package/@yourscope/auth-password).
+Sessions, JWTs, plugins and a request handler for any JavaScript runtime. Add a login method such as [`@authkit-js/password`](https://www.npmjs.com/package/@authkit-js/password).
 
 ```sh
-npm install @yourscope/auth-core
+npm install @authkit-js/core
 ```
 
 ## Quick start
 
 ```ts
-import { createAuth } from "@yourscope/auth-core";
-import { password } from "@yourscope/auth-password";
+import { createAuth } from "@authkit-js/core";
+import { password } from "@authkit-js/password";
 
 export const auth = createAuth({
   secret: process.env.AUTH_SECRET!, // at least 32 characters

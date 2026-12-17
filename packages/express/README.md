@@ -1,9 +1,9 @@
-# @yourscope/auth-express
+# @authkit-js/express
 
-Connects [`@yourscope/auth-core`](https://www.npmjs.com/package/@yourscope/auth-core) to Express 4 or 5.
+Connects [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core) to Express 4 or 5.
 
 ```sh
-npm install @yourscope/auth-core @yourscope/auth-express
+npm install @authkit-js/core @authkit-js/express
 npm install --save-dev @types/express # for TypeScript
 ```
 
@@ -11,7 +11,7 @@ npm install --save-dev @types/express # for TypeScript
 
 ```ts
 import express from "express";
-import { optionalAuth, requireAuth, toExpressHandler } from "@yourscope/auth-express";
+import { optionalAuth, requireAuth, toExpressHandler } from "@authkit-js/express";
 import { auth } from "./auth.js";
 
 const app = express();

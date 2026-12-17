@@ -50,16 +50,16 @@ importers:
       '@prisma/client':
         specifier: ^7.10.1
         version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
-      '@yourscope/auth-adapter-prisma':
+      '@authkit-js/adapter-prisma':
         specifier: workspace:*
         version: link:../../packages/adapter-prisma
-      '@yourscope/auth-core':
+      '@authkit-js/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@yourscope/auth-express':
+      '@authkit-js/express':
         specifier: workspace:*
         version: link:../../packages/express
-      '@yourscope/auth-password':
+      '@authkit-js/password':
         specifier: workspace:*
         version: link:../../packages/password
       express:
@@ -78,7 +78,7 @@ importers:
 
   packages/adapter-memory:
     devDependencies:
-      '@yourscope/auth-core':
+      '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
 
@@ -90,10 +90,10 @@ importers:
       '@prisma/client':
         specifier: ^7.10.1
         version: 7.10.1(prisma@7.10.1(@types/node@22.20.8)(@types/react@19.3.4)(better-sqlite3@12.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3)
-      '@yourscope/auth-core':
+      '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
-      '@yourscope/auth-password':
+      '@authkit-js/password':
         specifier: workspace:*
         version: link:../password
       prisma:
@@ -114,13 +114,13 @@ importers:
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
-      '@yourscope/auth-adapter-memory':
+      '@authkit-js/adapter-memory':
         specifier: workspace:*
         version: link:../adapter-memory
-      '@yourscope/auth-core':
+      '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
-      '@yourscope/auth-password':
+      '@authkit-js/password':
         specifier: workspace:*
         version: link:../password
       express:
@@ -142,10 +142,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@yourscope/auth-adapter-memory':
+      '@authkit-js/adapter-memory':
         specifier: workspace:*
         version: link:../adapter-memory
-      '@yourscope/auth-core':
+      '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
 

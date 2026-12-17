@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, it } from "vitest";
-import type { DatabaseAdapter, NewSession, NewUser } from "@yourscope/auth-core";
+import type { DatabaseAdapter, NewSession, NewUser } from "@authkit-js/core";
 
 const later = () => new Date(Date.now() + 60_000);
 

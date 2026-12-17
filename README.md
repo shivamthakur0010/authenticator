@@ -4,28 +4,28 @@ Open-source authentication for JavaScript and TypeScript. You install a small co
 
 This release covers the core and email/password sign-in. It is at version 0, so APIs may still change.
 
-| Package                                                     | What it does                                    |
-| ----------------------------------------------------------- | ----------------------------------------------- |
-| [`@yourscope/auth-core`](packages/core)                     | Sessions, JWTs, plugins and the request handler |
-| [`@yourscope/auth-password`](packages/password)             | Email or username with a password               |
-| [`@yourscope/auth-adapter-prisma`](packages/adapter-prisma) | Stores data with Prisma                         |
-| [`@yourscope/auth-adapter-memory`](packages/adapter-memory) | Stores data in memory, for tests                |
-| [`@yourscope/auth-express`](packages/express)               | Express 4 and 5                                 |
+| Package                                                 | What it does                                    |
+| ------------------------------------------------------- | ----------------------------------------------- |
+| [`@authkit-js/core`](packages/core)                     | Sessions, JWTs, plugins and the request handler |
+| [`@authkit-js/password`](packages/password)             | Email or username with a password               |
+| [`@authkit-js/adapter-prisma`](packages/adapter-prisma) | Stores data with Prisma                         |
+| [`@authkit-js/adapter-memory`](packages/adapter-memory) | Stores data in memory, for tests                |
+| [`@authkit-js/express`](packages/express)               | Express 4 and 5                                 |
 
 ## Quick start
 
 ```sh
-npm install @yourscope/auth-core @yourscope/auth-password @yourscope/auth-adapter-prisma @yourscope/auth-express
+npm install @authkit-js/core @authkit-js/password @authkit-js/adapter-prisma @authkit-js/express
 ```
 
 Copy the models from [`schema.prisma`](packages/adapter-prisma/schema.prisma) into your Prisma schema and migrate. Then:
 
 ```ts
 import express from "express";
-import { createAuth } from "@yourscope/auth-core";
-import { password } from "@yourscope/auth-password";
-import { prismaAdapter } from "@yourscope/auth-adapter-prisma";
-import { requireAuth, toExpressHandler } from "@yourscope/auth-express";
+import { createAuth } from "@authkit-js/core";
+import { password } from "@authkit-js/password";
+import { prismaAdapter } from "@authkit-js/adapter-prisma";
+import { requireAuth, toExpressHandler } from "@authkit-js/express";
 import { prisma } from "./prisma.js";
 import { sendEmail } from "./email.js";
 

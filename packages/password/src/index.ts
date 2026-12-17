@@ -1,5 +1,5 @@
-import { definePlugin } from "@yourscope/auth-core";
-import type { AuthContext, AuthPlugin } from "@yourscope/auth-core";
+import { definePlugin } from "@authkit-js/core";
+import type { AuthContext, AuthPlugin } from "@authkit-js/core";
 import { createPasswordApi } from "./api.js";
 import type { PasswordApi } from "./api.js";
 import type { PasswordOptions } from "./options.js";
