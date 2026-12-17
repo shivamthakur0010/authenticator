@@ -1,7 +1,7 @@
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { prismaAdapter } from "@yourscope/auth-adapter-prisma";
-import { createAuth } from "@yourscope/auth-core";
-import { password } from "@yourscope/auth-password";
+import { prismaAdapter } from "@authkit-js/adapter-prisma";
+import { createAuth } from "@authkit-js/core";
+import { password } from "@authkit-js/password";
 import { PrismaClient } from "../generated/client/client.js";
 
 export const port = Number(process.env.PORT ?? 3000);

@@ -1,5 +1,5 @@
-import type { Auth, AnyAuthPlugin, PublicSession, PublicUser } from "@yourscope/auth-core";
-import { AuthError } from "@yourscope/auth-core";
+import type { Auth, AnyAuthPlugin, PublicSession, PublicUser } from "@authkit-js/core";
+import { AuthError } from "@authkit-js/core";
 import type {
   Request as ExpressRequest,
   RequestHandler,

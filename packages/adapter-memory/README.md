@@ -1,16 +1,16 @@
-# @yourscope/auth-adapter-memory
+# @authkit-js/adapter-memory
 
-Keeps [`@yourscope/auth-core`](https://www.npmjs.com/package/@yourscope/auth-core) data in memory, for tests and local development. Everything is lost on restart, so do not use it in production.
+Keeps [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core) data in memory, for tests and local development. Everything is lost on restart, so do not use it in production.
 
 ```sh
-npm install --save-dev @yourscope/auth-adapter-memory
+npm install --save-dev @authkit-js/adapter-memory
 ```
 
 ## Quick start
 
 ```ts
-import { createAuth } from "@yourscope/auth-core";
-import { memoryAdapter } from "@yourscope/auth-adapter-memory";
+import { createAuth } from "@authkit-js/core";
+import { memoryAdapter } from "@authkit-js/adapter-memory";
 
 const auth = createAuth({ /* ... */ adapter: memoryAdapter() });
 ```

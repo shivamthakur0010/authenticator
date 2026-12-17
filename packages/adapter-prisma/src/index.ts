@@ -1,4 +1,4 @@
-import { AuthError } from "@yourscope/auth-core";
+import { AuthError } from "@authkit-js/core";
 import type {
   Account,
   Collection,
@@ -7,7 +7,7 @@ import type {
   Session,
   User,
   VerificationToken,
-} from "@yourscope/auth-core";
+} from "@authkit-js/core";
 
 /** The part of a Prisma model that the adapter uses. */
 interface Delegate {

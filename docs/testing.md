@@ -25,10 +25,10 @@ If `pnpm lint` reports formatting, run `pnpm format`. Turborepo skips tests whos
 ## Run part of the tests
 
 ```sh
-pnpm --filter @yourscope/auth-core test                 # one package
-pnpm --filter @yourscope/auth-core test refresh         # files with "refresh" in their path
-pnpm --filter @yourscope/auth-core test -t "rotates"    # tests with "rotates" in their name
-pnpm --filter @yourscope/auth-core exec vitest          # watch mode
+pnpm --filter @authkit-js/core test                 # one package
+pnpm --filter @authkit-js/core test refresh         # files with "refresh" in their path
+pnpm --filter @authkit-js/core test -t "rotates"    # tests with "rotates" in their name
+pnpm --filter @authkit-js/core exec vitest          # watch mode
 ```
 
 ## What the tests cover

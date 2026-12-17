@@ -1,6 +1,6 @@
 {
-  "name": "@yourscope/auth-password",
-  "version": "0.0.0",
+  "name": "@authkit-js/password",
+  "version": "0.1.0",
   "description": "Email/username and password plugin with verification, reset and lockout",
   "license": "MIT",
   "type": "module",
@@ -54,10 +54,10 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "@yourscope/auth-core": "workspace:>=0.0.0 <1"
+    "@authkit-js/core": "workspace:>=0.0.0 <1"
   },
   "devDependencies": {
-    "@yourscope/auth-adapter-memory": "workspace:*",
-    "@yourscope/auth-core": "workspace:*"
+    "@authkit-js/adapter-memory": "workspace:*",
+    "@authkit-js/core": "workspace:*"
   }
 }

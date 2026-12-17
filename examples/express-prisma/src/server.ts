@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { requireAuth, toExpressHandler } from "@yourscope/auth-express";
+import { requireAuth, toExpressHandler } from "@authkit-js/express";
 import express from "express";
 import { auth, port } from "./auth.js";
 

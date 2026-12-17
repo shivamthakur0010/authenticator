@@ -1,4 +1,4 @@
-import type { PublicUser } from "@yourscope/auth-core";
+import type { PublicUser } from "@authkit-js/core";
 import type { PasswordEmails } from "./emails.js";
 import type { PasswordHasher } from "./hashers.js";
 import type { PasswordPolicy } from "./policy.js";

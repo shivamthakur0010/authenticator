@@ -1,6 +1,6 @@
 {
-  "name": "@yourscope/auth-adapter-prisma",
-  "version": "0.0.0",
+  "name": "@authkit-js/adapter-prisma",
+  "version": "0.1.0",
   "description": "Prisma database adapter",
   "license": "MIT",
   "type": "module",
@@ -51,12 +51,12 @@
     "typecheck": "tsc"
   },
   "peerDependencies": {
-    "@yourscope/auth-core": "workspace:>=0.0.0 <1",
+    "@authkit-js/core": "workspace:>=0.0.0 <1",
     "@prisma/client": "^6.0.0 || ^7.0.0"
   },
   "devDependencies": {
-    "@yourscope/auth-core": "workspace:*",
-    "@yourscope/auth-password": "workspace:*",
+    "@authkit-js/core": "workspace:*",
+    "@authkit-js/password": "workspace:*",
     "@prisma/client": "^7.10.1",
     "prisma": "^7.10.1",
     "@prisma/adapter-better-sqlite3": "^7.10.1"

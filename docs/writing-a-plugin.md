@@ -3,7 +3,7 @@
 A plugin can add routes, database columns, hooks and server functions. The [password plugin](../packages/password/src/index.ts) uses only this public API.
 
 ```ts
-import { AuthError, definePlugin, defineRoute } from "@yourscope/auth-core";
+import { AuthError, definePlugin, defineRoute } from "@authkit-js/core";
 import { z } from "zod";
 
 export const pin = definePlugin({

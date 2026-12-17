@@ -1,6 +1,6 @@
 {
-  "name": "@yourscope/auth-core",
-  "version": "0.0.0",
+  "name": "@authkit-js/core",
+  "version": "0.1.0",
   "description": "Runtime-agnostic authentication core: sessions, JWTs, plugins and adapters",
   "license": "MIT",
   "type": "module",

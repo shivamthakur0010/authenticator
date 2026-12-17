@@ -1,16 +1,16 @@
-# @yourscope/auth-password
+# @authkit-js/password
 
-Email (or username) and password sign-in for [`@yourscope/auth-core`](https://www.npmjs.com/package/@yourscope/auth-core).
+Email (or username) and password sign-in for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 ```sh
-npm install @yourscope/auth-core @yourscope/auth-password
+npm install @authkit-js/core @authkit-js/password
 ```
 
 ## Quick start
 
 ```ts
-import { createAuth } from "@yourscope/auth-core";
-import { password } from "@yourscope/auth-password";
+import { createAuth } from "@authkit-js/core";
+import { password } from "@authkit-js/password";
 
 const auth = createAuth({
   secret: process.env.AUTH_SECRET!,

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { memoryAdapter } from "@yourscope/auth-adapter-memory";
-import { createAuth } from "@yourscope/auth-core";
-import type { AuthConfig, EmailMessage } from "@yourscope/auth-core";
+import { memoryAdapter } from "@authkit-js/adapter-memory";
+import { createAuth } from "@authkit-js/core";
+import type { AuthConfig, EmailMessage } from "@authkit-js/core";
 import { argon2Hasher, bcryptHasher, password } from "../src/index.js";
 import type { PasswordOptions } from "../src/index.js";
 

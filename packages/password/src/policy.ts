@@ -1,5 +1,5 @@
-import { AuthError } from "@yourscope/auth-core";
-import type { Awaitable } from "@yourscope/auth-core";
+import { AuthError } from "@authkit-js/core";
+import type { Awaitable } from "@authkit-js/core";
 
 /** Rules for new passwords. */
 export interface PasswordPolicy {
