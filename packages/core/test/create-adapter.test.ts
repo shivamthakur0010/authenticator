@@ -78,7 +78,7 @@ const sqliteLike = () => {
     driver: arrayDriver(),
     capabilities: { dates: false, booleans: false },
   });
-  adapter.useSchema!(
+  adapter.useSchema(
     createAuth({ secret: "x".repeat(32), baseURL: "http://x", adapter: adapter, plugins: [] })
       .schema,
   );

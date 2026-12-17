@@ -53,6 +53,7 @@ export interface CreateAdapterOptions {
 export interface GenericAdapter extends DatabaseAdapter {
   /** The schema used to convert values. `createAuth` sets it to include plugin columns. */
   readonly schema: AuthSchema;
+  useSchema(schema: AuthSchema): void;
 }
 
 /**
