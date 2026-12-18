@@ -3,6 +3,7 @@ import { createContext } from "./context.js";
 import { AuthError } from "./errors.js";
 import { createHandler } from "./http/handler.js";
 import { coreRoutes } from "./http/routes.js";
+import { resolveSchema } from "./schema.js";
 import { createSessionManager, toPublicSession } from "./session/manager.js";
 import type { Auth, CoreApi } from "./types/auth.js";
 import type { AuthConfig } from "./types/config.js";
@@ -30,6 +31,8 @@ export function createAuth<const P extends readonly AnyAuthPlugin[] = readonly [
 ): Auth<P> {
   const config = resolveConfig(options);
   const plugins: readonly AnyAuthPlugin[] = options.plugins ?? [];
+  const schema = resolveSchema(plugins);
+  config.adapter.useSchema?.(schema);
   const sessions = createSessionManager(config);
   const ctx = createContext(config, plugins, sessions);
 
@@ -75,5 +78,6 @@ export function createAuth<const P extends readonly AnyAuthPlugin[] = readonly [
       ...plugins.flatMap((plugin) => plugin.routes ?? []),
     ]),
     api: apis as unknown as Auth<P>["api"],
+    schema,
   };
 }

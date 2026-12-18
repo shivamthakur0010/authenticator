@@ -1,0 +1,62 @@
+{
+  "name": "@authkit-js/adapter-mongodb",
+  "version": "0.1.0",
+  "description": "MongoDB database adapter",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "auth",
+    "authentication",
+    "typescript",
+    "adapter",
+    "mongodb",
+    "mongo",
+    "nosql"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivamthakur0010/authenticator.git",
+    "directory": "packages/adapter-mongodb"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "@authkit-js/core": "workspace:>=0.0.0 <1",
+    "mongodb": ">=6 <8"
+  },
+  "devDependencies": {
+    "@authkit-js/adapter-test": "workspace:*",
+    "@authkit-js/core": "workspace:*",
+    "mongodb": "^7.10.1",
+    "mongodb-memory-server": "^12.0.0"
+  }
+}

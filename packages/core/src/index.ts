@@ -1,4 +1,15 @@
 export { createAuth } from "./create-auth.js";
+export { memoryAdapter } from "./adapters/memory.js";
+export { createAdapter } from "./adapters/create-adapter.js";
+export type {
+  AdapterDriver,
+  Condition,
+  CreateAdapterOptions,
+  DriverCapabilities,
+  GenericAdapter,
+} from "./adapters/create-adapter.js";
+export { isUniqueViolation, resolveSchema } from "./schema.js";
+export type { AuthSchema, TableSchema } from "./schema.js";
 export { definePlugin, defineRoute } from "./define.js";
 export { AuthError, isAuthError } from "./errors.js";
 export type { AuthErrorCode } from "./errors.js";

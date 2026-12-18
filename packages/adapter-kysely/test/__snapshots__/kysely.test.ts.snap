@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`migrate > prints mysql SQL 1`] = `
+"create table if not exists \`user\` (\`id\` varchar(255) not null primary key, \`email\` varchar(255) unique, \`emailVerified\` datetime(3), \`name\` text, \`image\` text, \`createdAt\` datetime(3) not null, \`updatedAt\` datetime(3) not null, \`username\` varchar(255) unique);
+
+create table if not exists \`account\` (\`id\` varchar(255) not null primary key, \`userId\` varchar(255) not null, \`providerId\` varchar(255) not null, \`accountId\` varchar(255) not null, \`createdAt\` datetime(3) not null, \`updatedAt\` datetime(3) not null, \`passwordHash\` text, \`failedAttempts\` integer, \`lockedUntil\` datetime(3), constraint \`account_userId_fkey\` foreign key (\`userId\`) references \`user\` (\`id\`) on delete cascade, constraint \`account_providerId_accountId_key\` unique (\`providerId\`, \`accountId\`));
+
+create index \`account_userId_idx\` on \`account\` (\`userId\`);
+
+create table if not exists \`session\` (\`id\` varchar(255) not null primary key, \`userId\` varchar(255) not null, \`kind\` text not null, \`tokenHash\` varchar(255) not null unique, \`previousTokenHash\` text, \`rotatedAt\` datetime(3), \`amr\` text not null, \`expiresAt\` datetime(3) not null, \`createdAt\` datetime(3) not null, \`ipAddress\` text, \`userAgent\` text, constraint \`session_userId_fkey\` foreign key (\`userId\`) references \`user\` (\`id\`) on delete cascade);
+
+create index \`session_userId_idx\` on \`session\` (\`userId\`);
+
+create index \`session_expiresAt_idx\` on \`session\` (\`expiresAt\`);
+
+create table if not exists \`verificationToken\` (\`id\` varchar(255) not null primary key, \`purpose\` varchar(255) not null, \`identifier\` varchar(255) not null, \`userId\` varchar(255), \`tokenHash\` varchar(255) not null unique, \`attempts\` integer not null, \`expiresAt\` datetime(3) not null, constraint \`verificationToken_userId_fkey\` foreign key (\`userId\`) references \`user\` (\`id\`) on delete cascade);
+
+create index \`verificationToken_userId_idx\` on \`verificationToken\` (\`userId\`);
+
+create index \`verificationToken_expiresAt_idx\` on \`verificationToken\` (\`expiresAt\`);
+
+create index \`verificationToken_purpose_identifier_idx\` on \`verificationToken\` (\`purpose\`, \`identifier\`);"
+`;
+
+exports[`migrate > prints postgres SQL 1`] = `
+"create table if not exists "user" ("id" text not null primary key, "email" text unique, "emailVerified" timestamptz, "name" text, "image" text, "createdAt" timestamptz not null, "updatedAt" timestamptz not null, "username" text unique);
+
+create table if not exists "account" ("id" text not null primary key, "userId" text not null, "providerId" text not null, "accountId" text not null, "createdAt" timestamptz not null, "updatedAt" timestamptz not null, "passwordHash" text, "failedAttempts" integer, "lockedUntil" timestamptz, constraint "account_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade, constraint "account_providerId_accountId_key" unique ("providerId", "accountId"));
+
+create index if not exists "account_userId_idx" on "account" ("userId");
+
+create table if not exists "session" ("id" text not null primary key, "userId" text not null, "kind" text not null, "tokenHash" text not null unique, "previousTokenHash" text, "rotatedAt" timestamptz, "amr" text not null, "expiresAt" timestamptz not null, "createdAt" timestamptz not null, "ipAddress" text, "userAgent" text, constraint "session_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade);
+
+create index if not exists "session_userId_idx" on "session" ("userId");
+
+create index if not exists "session_expiresAt_idx" on "session" ("expiresAt");
+
+create table if not exists "verificationToken" ("id" text not null primary key, "purpose" text not null, "identifier" text not null, "userId" text, "tokenHash" text not null unique, "attempts" integer not null, "expiresAt" timestamptz not null, constraint "verificationToken_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade);
+
+create index if not exists "verificationToken_userId_idx" on "verificationToken" ("userId");
+
+create index if not exists "verificationToken_expiresAt_idx" on "verificationToken" ("expiresAt");
+
+create index if not exists "verificationToken_purpose_identifier_idx" on "verificationToken" ("purpose", "identifier");"
+`;
+
+exports[`migrate > prints sqlite SQL 1`] = `
+"create table if not exists "user" ("id" text not null primary key, "email" text unique, "emailVerified" text, "name" text, "image" text, "createdAt" text not null, "updatedAt" text not null, "username" text unique);
+
+create table if not exists "account" ("id" text not null primary key, "userId" text not null, "providerId" text not null, "accountId" text not null, "createdAt" text not null, "updatedAt" text not null, "passwordHash" text, "failedAttempts" integer, "lockedUntil" text, constraint "account_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade, constraint "account_providerId_accountId_key" unique ("providerId", "accountId"));
+
+create index if not exists "account_userId_idx" on "account" ("userId");
+
+create table if not exists "session" ("id" text not null primary key, "userId" text not null, "kind" text not null, "tokenHash" text not null unique, "previousTokenHash" text, "rotatedAt" text, "amr" text not null, "expiresAt" text not null, "createdAt" text not null, "ipAddress" text, "userAgent" text, constraint "session_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade);
+
+create index if not exists "session_userId_idx" on "session" ("userId");
+
+create index if not exists "session_expiresAt_idx" on "session" ("expiresAt");
+
+create table if not exists "verificationToken" ("id" text not null primary key, "purpose" text not null, "identifier" text not null, "userId" text, "tokenHash" text not null unique, "attempts" integer not null, "expiresAt" text not null, constraint "verificationToken_userId_fkey" foreign key ("userId") references "user" ("id") on delete cascade);
+
+create index if not exists "verificationToken_userId_idx" on "verificationToken" ("userId");
+
+create index if not exists "verificationToken_expiresAt_idx" on "verificationToken" ("expiresAt");
+
+create index if not exists "verificationToken_purpose_identifier_idx" on "verificationToken" ("purpose", "identifier");"
+`;

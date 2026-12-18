@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AuthError } from "./errors.js";
+import { memoryAdapter } from "./adapters/memory.js";
 import { memoryRateLimitStore } from "./security/rate-limit.js";
 import type { AuthConfig, ResolvedConfig } from "./types/config.js";
 
@@ -18,7 +19,7 @@ const schema = z.object({
     .string()
     .regex(/^(\/[\w.-]+)+$/, 'must look like "/api/auth"')
     .optional(),
-  adapter: z.custom((value) => typeof value === "object" && value !== null, "is required"),
+  adapter: z.custom((value) => typeof value === "object" && value !== null).optional(),
   session: z
     .discriminatedUnion("strategy", [
       z.object({ strategy: z.literal("session"), ...cookieSession }),
@@ -45,6 +46,18 @@ const schema = z.object({
   trustedOrigins: z.array(z.url()).optional(),
 });
 
+const NO_ADAPTER =
+  "Pass an `adapter` to createAuth, for example from @authkit-js/adapter-prisma, " +
+  "adapter-drizzle, adapter-sql, adapter-kysely, adapter-mongodb, adapter-mongoose, " +
+  "adapter-typeorm or adapter-sequelize.";
+
+/** Read without touching `process` directly, which edge runtimes lack. */
+function isProduction(): boolean {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
+    ?.env;
+  return env?.NODE_ENV === "production";
+}
+
 /** Checks the config and applies defaults. */
 export function resolveConfig(config: AuthConfig): ResolvedConfig {
   const parsed = schema.safeParse(config);
@@ -61,12 +74,18 @@ export function resolveConfig(config: AuthConfig): ResolvedConfig {
   }
 
   const onError = config.onError ?? ((error: unknown) => console.error("[auth]", error));
+  let adapter = config.adapter;
+  if (!adapter) {
+    if (isProduction()) throw new AuthError("CONFIG_ERROR", NO_ADAPTER);
+    onError(new Error(`Using an in-memory database: all data is lost on restart. ${NO_ADAPTER}`));
+    adapter = memoryAdapter();
+  }
   return {
     secret: config.secret,
     origin,
     baseURL: config.baseURL.replace(/\/+$/, ""),
     basePath: config.basePath ?? "/api/auth",
-    adapter: config.adapter,
+    adapter,
     session: config.session ?? { strategy: "session" },
     hooks: config.hooks ?? {},
     cookies: {

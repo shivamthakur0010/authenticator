@@ -59,6 +59,7 @@
     "@authkit-js/password": "workspace:*",
     "@prisma/client": "^7.10.1",
     "prisma": "^7.10.1",
-    "@prisma/adapter-better-sqlite3": "^7.10.1"
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@authkit-js/adapter-test": "workspace:*"
   }
 }

@@ -11,13 +11,17 @@ import type {
 } from "./models.js";
 import type { AuthSession, Challenge, SignInResult } from "./session.js";
 
-/** Describes a database column added by a plugin. */
+/** Describes a database column. */
 export interface FieldDef {
   type: "string" | "number" | "boolean" | "date" | "json";
   required?: boolean;
   unique?: boolean;
   /** Never included in a response. */
   private?: boolean;
+  /** Add a database index. */
+  index?: boolean;
+  /** A foreign key. */
+  references?: { model: string; field: string; onDelete?: "cascade" | "set null" };
 }
 
 /** Database columns and tables a plugin needs. */
