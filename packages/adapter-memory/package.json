@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-memory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In-memory database adapter for tests and local development",
   "license": "MIT",
   "type": "module",
@@ -49,10 +49,10 @@
     "typecheck": "tsc"
   },
   "peerDependencies": {
-    "@authkit-js/core": "workspace:>=0.0.0 <1"
+    "@authkit-js/core": "workspace:^0.1.1"
   },
   "devDependencies": {
-    "@authkit-js/core": "workspace:*",
-    "@authkit-js/adapter-test": "workspace:*"
+    "@authkit-js/adapter-test": "workspace:*",
+    "@authkit-js/core": "workspace:*"
   }
 }
