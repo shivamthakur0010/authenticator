@@ -4,13 +4,27 @@ Open-source authentication for JavaScript and TypeScript. You install a small co
 
 This release covers the core and email/password sign-in. It is at version 0, so APIs may still change.
 
-| Package                                                 | What it does                                    |
-| ------------------------------------------------------- | ----------------------------------------------- |
-| [`@authkit-js/core`](packages/core)                     | Sessions, JWTs, plugins and the request handler |
-| [`@authkit-js/password`](packages/password)             | Email or username with a password               |
-| [`@authkit-js/adapter-prisma`](packages/adapter-prisma) | Stores data with Prisma                         |
-| [`@authkit-js/adapter-memory`](packages/adapter-memory) | Stores data in memory, for tests                |
-| [`@authkit-js/express`](packages/express)               | Express 4 and 5                                 |
+| Package                                     | What it does                                    |
+| ------------------------------------------- | ----------------------------------------------- |
+| [`@authkit-js/core`](packages/core)         | Sessions, JWTs, plugins and the request handler |
+| [`@authkit-js/password`](packages/password) | Email or username with a password               |
+| [`@authkit-js/express`](packages/express)   | Express 4 and 5                                 |
+
+## Choose your database
+
+| Your database or ORM                       | Package                                                       |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| Prisma                                     | [`@authkit-js/adapter-prisma`](packages/adapter-prisma)       |
+| Drizzle, on Postgres, MySQL or SQLite      | [`@authkit-js/adapter-drizzle`](packages/adapter-drizzle)     |
+| TypeORM, on Postgres, MySQL or SQLite      | [`@authkit-js/adapter-typeorm`](packages/adapter-typeorm)     |
+| Sequelize, on Postgres, MySQL or SQLite    | [`@authkit-js/adapter-sequelize`](packages/adapter-sequelize) |
+| Kysely, on Postgres, MySQL or SQLite       | [`@authkit-js/adapter-kysely`](packages/adapter-kysely)       |
+| No ORM: `pg`, `mysql2` or `better-sqlite3` | [`@authkit-js/adapter-sql`](packages/adapter-sql)             |
+| MongoDB, with the official driver          | [`@authkit-js/adapter-mongodb`](packages/adapter-mongodb)     |
+| MongoDB, with Mongoose                     | [`@authkit-js/adapter-mongoose`](packages/adapter-mongoose)   |
+| None, for tests and trying things out      | [`@authkit-js/adapter-memory`](packages/adapter-memory)       |
+
+Every adapter supports the same features and passes the same tests. For anything else, [write your own](docs/writing-an-adapter.md).
 
 ## Quick start
 
@@ -43,6 +57,29 @@ app.get("/me", requireAuth(auth), (req, res) => res.json(req.user));
 ```
 
 For a working app, see [`examples/express-prisma`](examples/express-prisma).
+
+## Choose how users stay signed in
+
+Sign-up and sign-in work the same way in each mode, with every adapter. Set `session` in `createAuth`:
+
+```ts
+createAuth({ /* ... */ session: { strategy: "session" } }); // default: a cookie, for websites
+createAuth({ /* ... */ session: { strategy: "jwt" } }); // access and refresh tokens, for mobile apps and APIs
+createAuth({ /* ... */ session: { strategy: "hybrid" } }); // both, from one server
+```
+
+In hybrid mode, sign-in sets a cookie unless the request sends `X-Auth-Mode: token`, which returns tokens instead:
+
+```ts
+await fetch("/api/auth/sign-in/email", {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-auth-mode": "token" },
+  body: JSON.stringify({ email, password }),
+});
+// { user, session, tokens: { accessToken, refreshToken, tokenType, expiresIn } }
+```
+
+See [Sessions](packages/core/README.md#sessions) for lifetimes and signing keys.
 
 The packages need Node.js 20.19 or later. The core uses only Web APIs.
 

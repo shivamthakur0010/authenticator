@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-mongodb",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "MongoDB database adapter",
   "license": "MIT",
   "type": "module",
@@ -50,7 +50,7 @@
     "typecheck": "tsc"
   },
   "peerDependencies": {
-    "@authkit-js/core": "workspace:>=0.0.0 <1",
+    "@authkit-js/core": "workspace:^0.1.1",
     "mongodb": ">=6 <8"
   },
   "devDependencies": {

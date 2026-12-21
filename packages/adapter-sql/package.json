@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-sql",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Plain SQL database adapter for the pg, mysql2 and better-sqlite3 drivers",
   "license": "MIT",
   "type": "module",
@@ -53,7 +53,7 @@
     "typecheck": "tsc"
   },
   "peerDependencies": {
-    "@authkit-js/core": "workspace:>=0.0.0 <1"
+    "@authkit-js/core": "workspace:^0.1.1"
   },
   "devDependencies": {
     "@authkit-js/adapter-test": "workspace:*",

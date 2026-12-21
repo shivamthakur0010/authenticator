@@ -1,8 +1,11 @@
 import { adapterContract, adapterIntegration, integrationPlugins } from "@authkit-js/adapter-test";
 import { resolveSchema } from "@authkit-js/core";
 import SQLite from "better-sqlite3";
-import { Kysely, PostgresDialect, SqliteDialect } from "kysely";
-import { describe, expect, it } from "vitest";
+import { Kysely, MysqlDialect, PostgresDialect, SqliteDialect } from "kysely";
+import mysql from "mysql2";
+import pg from "pg";
+import { afterAll, describe, expect, it } from "vitest";
+import { testDatabase } from "../../../vitest.databases.js";
 import { kyselyAdapter, migrate, schemaSQL } from "../src/index.js";
 import type { AnyKysely } from "../src/index.js";
 import { postgresPool } from "./postgres.js";
@@ -31,6 +34,45 @@ describe("Postgres", async () => {
   adapterContract(create);
   adapterIntegration(create);
 });
+
+// Real servers, when their URLs are set. CI always sets them.
+const postgresURL = await testDatabase("postgres", "kysely");
+if (postgresURL) {
+  describe("Postgres, on a server", async () => {
+    const pool = new pg.Pool({ connectionString: postgresURL });
+    const db = new Kysely({ dialect: new PostgresDialect({ pool }) });
+    afterAll(() => db.destroy());
+    const create = await prepare(db);
+    adapterContract(create);
+    adapterIntegration(create);
+  });
+}
+
+const mysqlURL = await testDatabase("mysql", "kysely");
+if (mysqlURL) {
+  describe("MySQL", async () => {
+    const pool = mysql.createPool({ uri: mysqlURL, timezone: "Z" });
+    const db: AnyKysely = new Kysely({ dialect: new MysqlDialect({ pool }) });
+    afterAll(() => db.destroy());
+    const create = await prepare(db, { user: "users" });
+    adapterContract(create);
+    adapterIntegration(create);
+
+    it("can migrate again, and adds plugin columns", async () => {
+      const tables = { user: "later_user", account: "later_account", session: "later_session" };
+      const adapter = kyselyAdapter(db, {
+        tables: { ...tables, verificationToken: "later_token" },
+      });
+      adapter.useSchema(resolveSchema());
+      await migrate(adapter);
+      adapter.useSchema(resolveSchema(integrationPlugins()));
+      await migrate(adapter);
+      await migrate(adapter);
+      const user = (await db.introspection.getTables()).find((t) => t.name === "later_user")!;
+      expect(user.columns.map((c) => c.name)).toContain("username");
+    });
+  });
+}
 
 describe("migrate", () => {
   it("can run again, and adds columns that plugins introduce", async () => {

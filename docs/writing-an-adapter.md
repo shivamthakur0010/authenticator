@@ -1,6 +1,8 @@
 # Writing a database adapter
 
-Implement [`DatabaseAdapter`](../packages/core/src/types/adapter.ts). The [memory adapter](../packages/adapter-memory/src/index.ts) is the shortest complete example.
+The easiest way is `createAdapter` from `@authkit-js/core`. You give it [seven basic operations](../packages/core/src/adapters/create-adapter.ts), such as `create` and `findOne`, and it builds the rest. The [Drizzle adapter](../packages/adapter-drizzle/src/index.ts) is a complete example.
+
+For full control, implement [`DatabaseAdapter`](../packages/core/src/types/adapter.ts) yourself, as the [memory adapter](../packages/core/src/adapters/memory.ts) does.
 
 Security depends on these methods being atomic:
 
@@ -15,8 +17,11 @@ Also:
 - Enforce uniqueness for `user.email`, `user.username`, `account (providerId, accountId)`, `session.tokenHash` and `verificationToken.tokenHash`.
 - Return null for a missing row, and `Date` objects for dates.
 
-Run the shared [contract tests](../packages/adapter-memory/test/contract.ts) against your adapter:
+Test it with [`@authkit-js/adapter-test`](../packages/adapter-test/README.md). It checks each method, then signs up and signs in with cookies, with tokens, and with both:
 
 ```ts
+import { adapterContract, adapterIntegration } from "@authkit-js/adapter-test";
+
 adapterContract(() => myAdapter(client));
+adapterIntegration(() => myAdapter(client));
 ```

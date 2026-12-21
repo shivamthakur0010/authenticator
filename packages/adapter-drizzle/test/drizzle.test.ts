@@ -7,22 +7,30 @@ import { adapterContract, adapterIntegration, integrationPlugins } from "@authki
 import { resolveSchema } from "@authkit-js/core";
 import Database from "better-sqlite3";
 import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 import { drizzle as betterSqlite } from "drizzle-orm/better-sqlite3";
 import { drizzle as libsql } from "drizzle-orm/libsql";
+import { drizzle as mysqlDrizzle } from "drizzle-orm/mysql2";
+import { drizzle as nodePostgres } from "drizzle-orm/node-postgres";
 import { drizzle as pglite } from "drizzle-orm/pglite";
 import {
   generateDrizzleJson,
   generateMigration,
+  generateMySQLDrizzleJson,
+  generateMySQLMigration,
   generateSQLiteDrizzleJson,
   generateSQLiteMigration,
 } from "drizzle-kit/api";
-import { describe, expect, it } from "vitest";
+import mysql from "mysql2/promise";
+import pg from "pg";
+import { afterAll, describe, expect, it } from "vitest";
+import { testDatabase } from "../../../vitest.databases.js";
 import { authTables, drizzleAdapter } from "../src/index.js";
 
 const schema = resolveSchema(integrationPlugins());
 
 /** Creates the tables the way drizzle-kit would, from `authTables`. */
-async function migratePg(db: ReturnType<typeof pglite>) {
+async function migratePg(db: { execute(query: SQL): PromiseLike<unknown> }) {
   const tables = authTables("pg", schema);
   for (const statement of await generateMigration(
     generateDrizzleJson({}),
@@ -67,6 +75,36 @@ describe("SQLite (better-sqlite3, no transactions)", async () => {
   adapterContract(adapterFor(db), { skipTransactions: true });
   adapterIntegration(adapterFor(db));
 });
+
+// Real servers, when their URLs are set. CI always sets them.
+const postgresURL = await testDatabase("postgres", "drizzle");
+if (postgresURL) {
+  describe("Postgres (node-postgres)", async () => {
+    const pool = new pg.Pool({ connectionString: postgresURL });
+    afterAll(() => pool.end());
+    const db = nodePostgres(pool);
+    await migratePg(db);
+    adapterContract(adapterFor(db));
+    adapterIntegration(adapterFor(db));
+  });
+}
+
+const mysqlURL = await testDatabase("mysql", "drizzle");
+if (mysqlURL) {
+  describe("MySQL (mysql2)", async () => {
+    const pool = mysql.createPool({ uri: mysqlURL, timezone: "Z" });
+    afterAll(() => pool.end());
+    const db = mysqlDrizzle(pool);
+    for (const statement of await generateMySQLMigration(
+      await generateMySQLDrizzleJson({}),
+      await generateMySQLDrizzleJson(authTables("mysql", schema)),
+    )) {
+      await db.execute(sql.raw(statement));
+    }
+    adapterContract(adapterFor(db));
+    adapterIntegration(adapterFor(db));
+  });
+}
 
 it("rejects anything that is not a Drizzle database", () => {
   expect(() => drizzleAdapter({})).toThrow(/Drizzle database/);

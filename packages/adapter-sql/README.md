@@ -9,7 +9,7 @@ Stores [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core) data
 | SQLite   | [`better-sqlite3`](https://www.npmjs.com/package/better-sqlite3)              |
 
 ```sh
-npm install @authkit-js/core @authkit-js/adapter-sql pg   # or mysql2, or better-sqlite3
+npm install @authkit-js/core @authkit-js/password @authkit-js/adapter-sql pg   # or mysql2, or better-sqlite3
 ```
 
 ## Quick start
@@ -48,5 +48,17 @@ console.log(schemaSQL(auth.schema, "postgres")); // or "mysql" or "sqlite"
 The tables are called `user`, `account`, `session` and `verificationToken`. Rename them with `sqlAdapter(connection, { tables: { user: "users" } })`.
 
 This package uses [`@authkit-js/adapter-kysely`](https://www.npmjs.com/package/@authkit-js/adapter-kysely) internally.
+
+## Login modes
+
+Sign-up and sign-in work with cookies, with tokens, or with both. Set `session` in `createAuth`:
+
+```ts
+createAuth({ /* ... */ session: { strategy: "session" } }); // default: a cookie, for websites
+createAuth({ /* ... */ session: { strategy: "jwt" } }); // access and refresh tokens, for mobile apps and APIs
+createAuth({ /* ... */ session: { strategy: "hybrid" } }); // a cookie, or tokens when the request sends `X-Auth-Mode: token`
+```
+
+See [Sessions](https://www.npmjs.com/package/@authkit-js/core#sessions) for the details.
 
 MIT

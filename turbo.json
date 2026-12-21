@@ -1,8 +1,12 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["vitest.shared.ts", "vitest.databases.ts"],
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
     "typecheck": { "dependsOn": ["^build"] },
-    "test": { "dependsOn": ["^build"] }
+    "test": {
+      "dependsOn": ["^build"],
+      "env": ["AUTHKIT_TEST_POSTGRES_URL", "AUTHKIT_TEST_MYSQL_URL"]
+    }
   }
 }
