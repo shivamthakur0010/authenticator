@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-memory",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "In-memory database adapter for tests and local development",
   "license": "MIT",
   "type": "module",

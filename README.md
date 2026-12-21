@@ -63,15 +63,9 @@ For a working app, see [`examples/express-prisma`](examples/express-prisma).
 Sign-up and sign-in work the same way in each mode, with every adapter. Set `session` in `createAuth`:
 
 ```ts
-session: {
-  strategy: "session";
-} // default: a cookie, for websites
-session: {
-  strategy: "jwt";
-} // access and refresh tokens, for mobile apps and APIs
-session: {
-  strategy: "hybrid";
-} // both, from one server
+createAuth({ /* ... */ session: { strategy: "session" } }); // default: a cookie, for websites
+createAuth({ /* ... */ session: { strategy: "jwt" } }); // access and refresh tokens, for mobile apps and APIs
+createAuth({ /* ... */ session: { strategy: "hybrid" } }); // both, from one server
 ```
 
 In hybrid mode, sign-in sets a cookie unless the request sends `X-Auth-Mode: token`, which returns tokens instead:

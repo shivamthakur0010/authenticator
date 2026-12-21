@@ -51,6 +51,18 @@ defineAuthModels(sequelize, auth.schema, { tables });
 
 The models are named `authkit_user`, `authkit_session` and so on, so they do not clash with a `User` model of yours. If you already have a table called `user`, choose another name with `tables`.
 
+## Login modes
+
+Sign-up and sign-in work with cookies, with tokens, or with both. Set `session` in `createAuth`:
+
+```ts
+createAuth({ /* ... */ session: { strategy: "session" } }); // default: a cookie, for websites
+createAuth({ /* ... */ session: { strategy: "jwt" } }); // access and refresh tokens, for mobile apps and APIs
+createAuth({ /* ... */ session: { strategy: "hybrid" } }); // a cookie, or tokens when the request sends `X-Auth-Mode: token`
+```
+
+See [Sessions](https://www.npmjs.com/package/@authkit-js/core#sessions) for the details.
+
 ## Notes
 
 - **SQLite:** the adapter runs its queries one at a time, because SQLite allows one writer. With an in-memory database, your own queries on the same instance could join a transaction that the adapter has open.

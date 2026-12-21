@@ -3,7 +3,7 @@
 Stores [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core) data with [Kysely](https://kysely.dev), on Postgres, MySQL or SQLite. That includes Kysely dialects for Cloudflare D1, Bun SQLite, Neon and PGlite.
 
 ```sh
-npm install @authkit-js/core @authkit-js/adapter-kysely kysely
+npm install @authkit-js/core @authkit-js/password @authkit-js/adapter-kysely kysely
 ```
 
 ## Quick start
@@ -36,6 +36,18 @@ If you manage migrations yourself, print the SQL and add it to your own migratio
 import { schemaSQL } from "@authkit-js/adapter-kysely";
 console.log(schemaSQL(auth.schema, "postgres")); // or "mysql" or "sqlite"
 ```
+
+## Login modes
+
+Sign-up and sign-in work with cookies, with tokens, or with both. Set `session` in `createAuth`:
+
+```ts
+createAuth({ /* ... */ session: { strategy: "session" } }); // default: a cookie, for websites
+createAuth({ /* ... */ session: { strategy: "jwt" } }); // access and refresh tokens, for mobile apps and APIs
+createAuth({ /* ... */ session: { strategy: "hybrid" } }); // a cookie, or tokens when the request sends `X-Auth-Mode: token`
+```
+
+See [Sessions](https://www.npmjs.com/package/@authkit-js/core#sessions) for the details.
 
 ## Notes
 

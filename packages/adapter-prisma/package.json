@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-prisma",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Prisma database adapter",
   "license": "MIT",
   "type": "module",

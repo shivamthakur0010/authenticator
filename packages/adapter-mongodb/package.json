@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-mongodb",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MongoDB database adapter",
   "license": "MIT",
   "type": "module",
