@@ -4,9 +4,23 @@
 
 - [core](../packages/core/README.md)
 - [password](../packages/password/README.md)
-- [adapter-prisma](../packages/adapter-prisma/README.md)
-- [adapter-memory](../packages/adapter-memory/README.md)
 - [express](../packages/express/README.md)
+
+## Choose your database
+
+| Your database or ORM                       | Package                                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| Prisma                                     | [`@authkit-js/adapter-prisma`](../packages/adapter-prisma/README.md)       |
+| Drizzle, on Postgres, MySQL or SQLite      | [`@authkit-js/adapter-drizzle`](../packages/adapter-drizzle/README.md)     |
+| TypeORM, on Postgres, MySQL or SQLite      | [`@authkit-js/adapter-typeorm`](../packages/adapter-typeorm/README.md)     |
+| Sequelize, on Postgres, MySQL or SQLite    | [`@authkit-js/adapter-sequelize`](../packages/adapter-sequelize/README.md) |
+| Kysely, on Postgres, MySQL or SQLite       | [`@authkit-js/adapter-kysely`](../packages/adapter-kysely/README.md)       |
+| No ORM: `pg`, `mysql2` or `better-sqlite3` | [`@authkit-js/adapter-sql`](../packages/adapter-sql/README.md)             |
+| MongoDB, with the official driver          | [`@authkit-js/adapter-mongodb`](../packages/adapter-mongodb/README.md)     |
+| MongoDB, with Mongoose                     | [`@authkit-js/adapter-mongoose`](../packages/adapter-mongoose/README.md)   |
+| None, for tests and trying things out      | [`@authkit-js/adapter-memory`](../packages/adapter-memory/README.md)       |
+
+[adapter-test](../packages/adapter-test/README.md) checks an adapter that you write yourself.
 
 ## Guides
 

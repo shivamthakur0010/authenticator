@@ -16,8 +16,10 @@ import { adapterContract, adapterIntegration } from "@authkit-js/adapter-test";
 import { myAdapter } from "./my-adapter.js";
 
 adapterContract(() => myAdapter(db)); // each method, including the atomic ones
-adapterIntegration(() => myAdapter(db)); // sign-up, sign-in, refresh, lockout and reset
+adapterIntegration(() => myAdapter(db)); // sign-up and sign-in in every mode, lockout and reset
 ```
+
+`adapterIntegration` signs up and signs in over HTTP in the `session`, `jwt` and `hybrid` modes, by email and by username, with and without email verification.
 
 If your database has no transactions, pass `{ skipTransactions: true }` to `adapterContract`.
 

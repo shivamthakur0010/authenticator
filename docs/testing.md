@@ -33,15 +33,28 @@ pnpm --filter @authkit-js/core exec vitest          # watch mode
 
 ## What the tests cover
 
-| Package          | Covers                                                                                              |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| `core`           | All session strategies, token expiry, refresh rotation and reuse, CSRF, rate limits, hooks, plugins |
-| `password`       | Every password route, email verification, reset, lockout, hashing                                   |
-| `adapter-memory` | The contract that every database adapter must meet                                                  |
-| `adapter-prisma` | The same contract, on a temporary SQLite database                                                   |
-| `express`        | Real HTTP requests on Express 4 and 5                                                               |
+| Package     | Covers                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| `core`      | All session strategies, token expiry, refresh rotation and reuse, CSRF, rate limits, hooks, plugins |
+| `password`  | Every password route, email verification, reset, lockout, hashing                                   |
+| `adapter-*` | The shared suite from `adapter-test`, on each database the adapter supports                         |
+| `express`   | Real HTTP requests on Express 4 and 5                                                               |
 
 Tests use the packages' source, so you do not need to build first.
+
+The shared suite calls every adapter method, then signs up and signs in over HTTP in the `session`, `jwt` and `hybrid` modes.
+
+## Test on real Postgres and MySQL
+
+By default, the tests use SQLite, an in-process Postgres (PGlite) and a temporary MongoDB. To add real servers, as CI does, set their URLs:
+
+```sh
+export AUTHKIT_TEST_POSTGRES_URL=postgres://postgres@127.0.0.1:5432/postgres
+export AUTHKIT_TEST_MYSQL_URL=mysql://root@127.0.0.1:3306
+pnpm test
+```
+
+The user needs permission to create databases. Each package **drops and recreates** its own database, named `authkit_test_<package>`, and touches nothing else.
 
 ## Try it by hand
 

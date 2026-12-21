@@ -97,6 +97,8 @@ export function adapterContract(create: () => DatabaseAdapter, options: Contract
     expect(await db.getSessionByTokenHash(b.tokenHash)).toEqual(b);
     const expiresAt = new Date(Date.now() + 120_000);
     expect(await db.updateSession(a.id, { expiresAt })).toEqual({ ...a, expiresAt });
+    // Some drivers count changed rows rather than matched ones, so this must not look missing.
+    expect(await db.updateSession(a.id, { expiresAt })).toEqual({ ...a, expiresAt });
     await db.deleteSession(b.id);
     await db.deleteSession(b.id);
     expect(await db.deleteUserSessions(user.id, a.id)).toBe(1);

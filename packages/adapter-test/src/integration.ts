@@ -2,15 +2,19 @@ import { createAuth } from "@authkit-js/core";
 import type { DatabaseAdapter, EmailMessage } from "@authkit-js/core";
 import { argon2Hasher, password } from "@authkit-js/password";
 import { expect, it } from "vitest";
+import { loginModes } from "./login-modes.js";
 
 /** The plugins whose tables and columns `adapterIntegration` needs. */
 export const integrationPlugins = () => [password({ username: true })];
 
 /**
- * Runs real sign-up, sign-in, lockout, token refresh and password reset against an adapter.
+ * Runs real sign-up, sign-in, lockout, token refresh and password reset against an adapter, and
+ * signs in over HTTP in the `session`, `jwt` and `hybrid` modes.
  * Call it inside a Vitest test file. The tables must match `integrationPlugins()`.
  */
 export function adapterIntegration(create: () => DatabaseAdapter) {
+  loginModes(create);
+
   it("supports every password and session flow", async () => {
     const inbox: EmailMessage[] = [];
     const tasks: Promise<unknown>[] = [];
