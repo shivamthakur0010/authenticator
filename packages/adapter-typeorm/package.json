@@ -1,6 +1,6 @@
 {
   "name": "@authkit-js/adapter-typeorm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TypeORM database adapter for Postgres, MySQL and SQLite",
   "license": "MIT",
   "type": "module",
