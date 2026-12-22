@@ -94,18 +94,23 @@ The packages need Node.js 20.19 or later. The core uses only Web APIs.
 
 ## Roadmap
 
-| Module          | Login methods                                                    | Status  |
-| --------------- | ---------------------------------------------------------------- | ------- |
-| core, password  | Email, username, sessions, JWTs                                  | Done    |
-| otp, magic-link | Email, SMS, WhatsApp and voice codes; email links                | Planned |
-| oauth           | Google, Apple, GitHub, X, Microsoft, any OpenID Connect provider | Planned |
-| passkey         | Passkeys, security keys, device biometrics                       | Planned |
-| mfa             | Authenticator apps, backup codes, second factors                 | Planned |
-| api-keys        | API keys, personal access tokens, client credentials             | Planned |
-| device-approval | QR login, push approval, device codes                            | Planned |
-| sso             | SAML, enterprise OpenID Connect, LDAP, SCIM                      | Planned |
-| admin, guest    | Invites, impersonation, guest accounts                           | Planned |
-| web3            | Sign-In with Ethereum and Solana                                 | Planned |
+| Module                                               | Covers                                                                                        | Status      |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------- |
+| [core](packages/core), [password](packages/password) | Email, username, cookie sessions, JWTs, self signup, email verification                       | Done        |
+| [otp](packages/otp)                                  | Email, SMS, WhatsApp and voice codes; phone sign-in                                           | Coming soon |
+| [magic-link](packages/magic-link)                    | Links by email                                                                                | Coming soon |
+| [oauth](packages/oauth)                              | Google, Apple, GitHub, X, Microsoft and 20 more; any OpenID Connect provider; account linking | Coming soon |
+| [passkey](packages/passkey)                          | Passkeys, security keys, device biometrics                                                    | Coming soon |
+| [mfa](packages/mfa)                                  | Authenticator apps, backup codes, second factors                                              | Coming soon |
+| [sso](packages/sso)                                  | SAML, enterprise OpenID Connect, LDAP, SCIM                                                   | Coming soon |
+| [api-keys](packages/api-keys)                        | API keys, personal access tokens, client credentials, mTLS                                    | Coming soon |
+| [device-approval](packages/device-approval)          | QR login, push approval, device codes                                                         | Coming soon |
+| [admin](packages/admin)                              | Invites, waitlists, impersonation                                                             | Coming soon |
+| [guest](packages/guest)                              | Guest accounts that can be upgraded                                                           | Coming soon |
+| [web3](packages/web3)                                | Sign-In with Ethereum and Solana                                                              | Coming soon |
+| [national-id](packages/national-id)                  | Aadhaar and DigiLocker, BankID                                                                | Coming soon |
+
+Every planned module has a folder with a README. The [roadmap](docs/roadmap.md) lists all 55 login types and every signup flow, and where each one lives.
 
 ## Development
 

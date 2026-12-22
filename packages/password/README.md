@@ -67,4 +67,14 @@ To move existing users from bcrypt, accept both. Each hash is upgraded when its 
 password({ legacyHashers: [bcryptHasher()] });
 ```
 
+## Coming soon
+
+These will be options of this plugin. See the [roadmap](https://github.com/shivamthakur0010/authenticator/blob/main/docs/roadmap.md) for everything else that is planned.
+
+- PIN or passcode, common in mobile and banking apps (#4)
+- Security questions, mostly for account recovery (#5)
+- Pattern or graphical password, on mobile (#6)
+
+Phone number and password (#3) will come with [`@authkit-js/otp`](https://github.com/shivamthakur0010/authenticator/tree/main/packages/otp), which verifies phone numbers.
+
 MIT

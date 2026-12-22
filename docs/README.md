@@ -22,6 +22,23 @@
 
 [adapter-test](../packages/adapter-test/README.md) checks an adapter that you write yourself.
 
+## Coming soon
+
+The [roadmap](roadmap.md) lists every planned login method. Each module has a README:
+
+- [otp](../packages/otp/README.md)
+- [magic-link](../packages/magic-link/README.md)
+- [oauth](../packages/oauth/README.md)
+- [passkey](../packages/passkey/README.md)
+- [mfa](../packages/mfa/README.md)
+- [sso](../packages/sso/README.md)
+- [api-keys](../packages/api-keys/README.md)
+- [device-approval](../packages/device-approval/README.md)
+- [admin](../packages/admin/README.md)
+- [guest](../packages/guest/README.md)
+- [web3](../packages/web3/README.md)
+- [national-id](../packages/national-id/README.md)
+
 ## Guides
 
 - [Testing](testing.md)

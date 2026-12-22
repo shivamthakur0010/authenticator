@@ -82,6 +82,14 @@ hooks: {
 }
 ```
 
+## Coming soon
+
+See the [roadmap](https://github.com/shivamthakur0010/authenticator/blob/main/docs/roadmap.md) for every planned login method.
+
+- **Remember me** (#45): a choice at sign-in between a short session and a long one. Today, cookie sessions last 7 days and extend while in use.
+- **Fully stateless JWTs** (#44): an option for `getSession` to trust the access token without reading the database. Today, `verifyAccessToken` already does this, and `getSession` checks the database so that a revoked session stops working at once.
+- **Progressive profiling** (signup flow): asking for more profile details after sign-up, rather than all at once.
+
 Read the [security guide](https://github.com/shivamthakur0010/authenticator/blob/main/docs/security.md) before going to production.
 
 MIT
