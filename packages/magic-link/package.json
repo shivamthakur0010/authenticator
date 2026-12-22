@@ -1,0 +1,38 @@
+{
+  "name": "@authkit-js/magic-link",
+  "version": "0.0.1",
+  "description": "Coming soon: Magic links for @authkit-js/core",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "auth",
+    "authentication",
+    "typescript",
+    "magic",
+    "link",
+    "coming-soon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivamthakur0010/authenticator.git",
+    "directory": "packages/magic-link"
+  },
+  "sideEffects": true,
+  "main": "./index.cjs",
+  "module": "./index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.cjs",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

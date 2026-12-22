@@ -1,6 +1,6 @@
 # @authkit-js/magic-link
 
-**Coming soon: not published yet.** Magic links for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Magic links for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in with a link sent by email. No password needed.
 

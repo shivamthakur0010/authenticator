@@ -1,6 +1,6 @@
 # @authkit-js/web3
 
-**Coming soon: not published yet.** Web3 wallet sign-in for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Web3 wallet sign-in for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in by signing a message with a crypto wallet.
 

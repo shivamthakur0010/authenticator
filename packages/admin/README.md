@@ -1,6 +1,6 @@
 # @authkit-js/admin
 
-**Coming soon: not published yet.** Admin and invitations for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Admin and invitations for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Tools for admins: invitations, approval before access, and signing in as a user to help them.
 

@@ -24,7 +24,7 @@
 
 ## Coming soon
 
-The [roadmap](roadmap.md) lists every planned login method. Each module has a README:
+The [roadmap](roadmap.md) lists every planned login method. Each module has a README, and a placeholder on npm with no code yet:
 
 - [otp](../packages/otp/README.md)
 - [magic-link](../packages/magic-link/README.md)

@@ -1,6 +1,6 @@
 # @authkit-js/device-approval
 
-**Coming soon: not published yet.** Device approval for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Device approval for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in on one device, approved from another that is already signed in.
 

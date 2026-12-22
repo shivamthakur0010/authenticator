@@ -1,6 +1,6 @@
 # @authkit-js/guest
 
-**Coming soon: not published yet.** Guest accounts for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Guest accounts for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Let people use your app before signing up, and keep their data when they do.
 

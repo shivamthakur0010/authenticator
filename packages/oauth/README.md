@@ -1,6 +1,6 @@
 # @authkit-js/oauth
 
-**Coming soon: not published yet.** Social and OAuth sign-in for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Social and OAuth sign-in for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in with Google, Apple, GitHub and other providers, and with any OAuth 2 or OpenID Connect provider.
 

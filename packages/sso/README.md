@@ -1,6 +1,6 @@
 # @authkit-js/sso
 
-**Coming soon: not published yet.** Enterprise single sign-on for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Enterprise single sign-on for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in through a company's identity provider, and automatic user provisioning.
 

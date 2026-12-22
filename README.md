@@ -110,7 +110,7 @@ The packages need Node.js 20.19 or later. The core uses only Web APIs.
 | [web3](packages/web3)                                | Sign-In with Ethereum and Solana                                                              | Coming soon |
 | [national-id](packages/national-id)                  | Aadhaar and DigiLocker, BankID                                                                | Coming soon |
 
-Every planned module has a folder with a README. The [roadmap](docs/roadmap.md) lists all 55 login types and every signup flow, and where each one lives.
+Every planned module has a folder with a README, and is on npm as a placeholder with no code yet. The [roadmap](docs/roadmap.md) lists all 55 login types and every signup flow, and where each one lives.
 
 ## Development
 

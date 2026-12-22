@@ -1,0 +1,38 @@
+{
+  "name": "@authkit-js/api-keys",
+  "version": "0.0.1",
+  "description": "Coming soon: API keys and machine tokens for @authkit-js/core",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "auth",
+    "authentication",
+    "typescript",
+    "api",
+    "keys",
+    "coming-soon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivamthakur0010/authenticator.git",
+    "directory": "packages/api-keys"
+  },
+  "sideEffects": true,
+  "main": "./index.cjs",
+  "module": "./index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.cjs",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

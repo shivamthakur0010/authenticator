@@ -1,6 +1,6 @@
 # @authkit-js/mfa
 
-**Coming soon: not published yet.** Multi-factor authentication for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Multi-factor authentication for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 A second step after the password, such as a code from an authenticator app.
 

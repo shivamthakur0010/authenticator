@@ -310,6 +310,10 @@ importers:
         specifier: ^1.1.4
         version: 1.1.4(better-sqlite3@13.2.0)(mongodb@7.10.1)(mysql2@3.27.0(@types/node@22.20.8))(pg@8.23.1)
 
+  packages/admin: {}
+
+  packages/api-keys: {}
+
   packages/core:
     dependencies:
       jose:
@@ -318,6 +322,8 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/device-approval: {}
 
   packages/express:
     devDependencies:
@@ -337,6 +343,20 @@ importers:
         specifier: npm:express@^4.21.0
         version: express@4.22.3
 
+  packages/guest: {}
+
+  packages/magic-link: {}
+
+  packages/mfa: {}
+
+  packages/national-id: {}
+
+  packages/oauth: {}
+
+  packages/otp: {}
+
+  packages/passkey: {}
+
   packages/password:
     dependencies:
       '@node-rs/argon2':
@@ -352,6 +372,10 @@ importers:
       '@authkit-js/core':
         specifier: workspace:*
         version: link:../core
+
+  packages/sso: {}
+
+  packages/web3: {}
 
 packages:
 

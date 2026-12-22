@@ -1,0 +1,37 @@
+{
+  "name": "@authkit-js/sso",
+  "version": "0.0.1",
+  "description": "Coming soon: Enterprise single sign-on for @authkit-js/core",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "auth",
+    "authentication",
+    "typescript",
+    "sso",
+    "coming-soon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivamthakur0010/authenticator.git",
+    "directory": "packages/sso"
+  },
+  "sideEffects": true,
+  "main": "./index.cjs",
+  "module": "./index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.cjs",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,6 +1,6 @@
 # @authkit-js/api-keys
 
-**Coming soon: not published yet.** API keys and machine tokens for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** API keys and machine tokens for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Credentials for scripts, servers and other machines rather than people.
 

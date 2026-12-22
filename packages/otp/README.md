@@ -1,6 +1,6 @@
 # @authkit-js/otp
 
-**Coming soon: not published yet.** One-time codes for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** One-time codes for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in and verification with one-time codes sent by email, text message, WhatsApp or a phone call, and phone-number sign-in.
 

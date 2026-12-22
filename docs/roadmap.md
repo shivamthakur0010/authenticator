@@ -1,6 +1,6 @@
 # Roadmap
 
-Every login type and signup flow the library aims to support, and where each one lives. **Done** means it is published and tested on every database adapter. The other modules have a folder with a README, and are not published yet.
+Every login type and signup flow the library aims to support, and where each one lives. **Done** means it is published and tested on every database adapter. The other modules have a folder with a README. Those with their own package are on npm as placeholders, at version 0.0.1 with no code yet.
 
 ## Login types
 

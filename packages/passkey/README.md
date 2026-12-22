@@ -1,6 +1,6 @@
 # @authkit-js/passkey
 
-**Coming soon: not published yet.** Passkeys for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** Passkeys for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in with passkeys, security keys and device biometrics, with no password.
 

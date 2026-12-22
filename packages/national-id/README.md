@@ -1,6 +1,6 @@
 # @authkit-js/national-id
 
-**Coming soon: not published yet.** National digital ID for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
+**Coming soon. This version is a placeholder with no code yet.** National digital ID for [`@authkit-js/core`](https://www.npmjs.com/package/@authkit-js/core).
 
 Sign-in and identity checks with government-backed digital IDs.
 
